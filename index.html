@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f5f8">
+  <title>账号详情与交流群</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      background: #f3f5f8;
+      color: #172033;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    .card {
+      width: min(100%, 480px);
+      padding: 25px 25px 26px;
+      background: #fff;
+      border-radius: 13px;
+      box-shadow: 0 5px 22px rgba(20, 35, 60, .09);
+      animation: rise .55s ease both;
+    }
+    .notice {
+      padding: 14px 13px;
+      border-left: 3px solid #087cff;
+      border-radius: 3px;
+      background: #f8f8f8;
+      font-size: 15px;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+    .notice p { margin: 0 0 18px; }
+    .notice p:last-child { margin-bottom: 0; }
+    .notice .warning { color: #f04438; font-weight: 700; }
+    .notice strong { font-weight: 700; }
+    .join {
+      display: block;
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #087cff;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(8, 124, 255, .23);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+    .join:hover {
+      background: #006de8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(8, 124, 255, .3);
+    }
+    .join:active { transform: translateY(0) scale(.99); }
+    .join:focus-visible { outline: 3px solid rgba(8,124,255,.28); outline-offset: 3px; }
+    .tip {
+      min-height: 22px;
+      margin: 12px 0 0;
+      text-align: center;
+      color: #667085;
+      font-size: 13px;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 420px) {
+      .card { padding: 18px 17px 20px; }
+      .notice { font-size: 14px; }
+      .join { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="notice" aria-label="公告信息">
+      <p><strong>🌍 海外国际账号，各个地区号码，高质量独享号，支持改密</strong></p>
+      <p class="warning">⚠️ 咸鱼/淘宝/京东/抖音，非最终价格，介意请申请退款，谢谢！</p>
+      <p>🐧 <strong>交流群：</strong><span id="group-number">992348508</span></p>
+      <p>🔍 能找到我们，就一定有你需要的。</p>
+      <p>🤖 千万别在咸鱼、淘宝、京东、抖音提问，敏感话题，感谢理解。</p>
+      <p>📝 TB/XY 上面有很多是无法回复的，所以无人工，还请理解。</p>
+    </section>
+
+    <button class="join" id="join-button" type="button">点击一键加群</button>
+    <p class="tip" id="tip" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    // 当前按钮先设置为复制群号。拿到 QQ 群邀请链接后，可将下面的链接填入。
+    const QQ_GROUP_INVITE_URL = "";
+    const GROUP_NUMBER = "992348508";
+
+    const button = document.getElementById("join-button");
+    const tip = document.getElementById("tip");
+
+    button.addEventListener("click", async () => {
+      if (QQ_GROUP_INVITE_URL) {
+        window.location.href = QQ_GROUP_INVITE_URL;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(GROUP_NUMBER);
+        tip.textContent = "QQ群号已复制，打开 QQ 搜索群号即可加入。";
+      } catch (error) {
+        tip.textContent = "QQ群号：" + GROUP_NUMBER + "（请手动复制）";
+      }
+    });
+  </script>
+</body>
+</html>
